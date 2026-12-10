@@ -25,6 +25,18 @@
   window.addEventListener('scroll', syncHeader, { passive: true });
   syncHeader();
 
+  // ---- "back to top" links and the logo: #top is the fixed header, so the
+  // browser cannot scroll to it on its own; scroll the page itself instead.
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href="#top"]');
+    if (!a) return;
+    e.preventDefault();
+    if (menuOpen) setMenu(false);
+    var smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
+    if (history.replaceState) history.replaceState(null, '', location.pathname + location.search);
+  });
+
   // ---- testimonials
   var data = document.getElementById('quotes');
   var quotes = [];
