@@ -15,7 +15,7 @@
     menuOpen = open;
     header.classList.toggle('open', open);
     menuBtn.setAttribute('aria-expanded', String(open));
-    menuBtn.textContent = open ? 'Close' : 'Menu';
+    menuBtn.textContent = open ? 'Zatvori' : 'Meni';
     syncHeader();
   }
   menuBtn.addEventListener('click', function () { setMenu(!menuOpen); });
@@ -53,7 +53,7 @@
     var dots = quotes.map(function (_, i) {
       var b = document.createElement('button');
       b.type = 'button';
-      b.setAttribute('aria-label', 'Show testimonial ' + (i + 1));
+      b.setAttribute('aria-label', 'Prikaži utisak ' + (i + 1));
       b.addEventListener('click', function () { show(i); restart(); });
       dotsEl.appendChild(b);
       return b;
@@ -116,8 +116,8 @@
     a.addEventListener('click', function () {
       var email = a.getAttribute('data-copy-email');
       copyText(email).then(
-        function () { notify('Email address copied: ' + email); },
-        function () { notify('Write to us at ' + email); }
+        function () { notify('Email adresa je kopirana: ' + email); },
+        function () { notify('Pišite nam na ' + email); }
       );
     });
   });
