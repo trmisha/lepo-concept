@@ -10,6 +10,8 @@ assets/css/fonts.css  fontovi (Cormorant Garamond, Montserrat, Open Sans), hosto
 assets/js/main.js     zaglavlje koje postaje puno pri skrolu, mobilni meni, slajder utisaka
 assets/img/           logo (svetli i tamni), fotografije (webp), Instagram ikonica
 assets/img/gallery/   11 fotografija galerije (Galerija A – mozaik)
+assets/img/full/      fotografije za stranicu „View full gallery“: NN.webp (velika) + NN-sm.webp (sličica)
+gallery/index.html    stranica pune galerije (mreža + lightbox)
 assets/fonts/         woff2 fajlovi (latinica, latin-ext, ćirilica)
 ```
 
@@ -18,6 +20,10 @@ assets/fonts/         woff2 fajlovi (latinica, latin-ext, ćirilica)
 - Tekstovi, usluge, kontakt: direktno u `index.html`.
 - Utisci parova: JSON lista u `<script id="quotes">` pri dnu sekcije Stories u `index.html`.
 - Galerija: fotografije su u `assets/img/gallery/`. Zamena = novi fajl pod istim imenom.
+- Puna galerija (`gallery/index.html`): svaka fotografija je jedan `<li>` u `.photo-grid`;
+  redosled na stranici = redosled `<li>`. Za novu fotografiju dodaj `NN.webp` (duža strana ≤1800px)
+  i `NN-sm.webp` (≤900px) u `assets/img/full/` i kopiraj jedan `<li>` (popuni width/height, data-w/data-h i alt).
+  Header i footer te stranice su kopija onih iz `index.html` — izmene unesi na oba mesta.
   Raspored (koja slika zauzima koliko polja) je u `style.css`, klase `.m-*`, posebno za
   desktop (mreža 4 × 4) i telefon (mreža 2 × 9).
 - Fotografije: zameni fajl u `assets/img/` istim imenom (hero: `hero-wide.webp` za desktop,
