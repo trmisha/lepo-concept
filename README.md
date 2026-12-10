@@ -9,6 +9,7 @@ assets/css/style.css  sav izgled; boje su na vrhu fajla (--wine, --blush, --rose
 assets/css/fonts.css  fontovi (Cormorant Garamond, Montserrat, Open Sans), hostovani lokalno
 assets/js/main.js     zaglavlje koje postaje puno pri skrolu, mobilni meni, slajder utisaka
 assets/img/           logo (svetli i tamni), fotografije (webp), Instagram ikonica
+assets/img/gallery/   11 fotografija galerije (Galerija A – mozaik)
 assets/fonts/         woff2 fajlovi (latinica, latin-ext, ćirilica)
 ```
 
@@ -16,6 +17,9 @@ assets/fonts/         woff2 fajlovi (latinica, latin-ext, ćirilica)
 
 - Tekstovi, usluge, kontakt: direktno u `index.html`.
 - Utisci parova: JSON lista u `<script id="quotes">` pri dnu sekcije Stories u `index.html`.
+- Galerija: fotografije su u `assets/img/gallery/`. Zamena = novi fajl pod istim imenom.
+  Raspored (koja slika zauzima koliko polja) je u `style.css`, klase `.m-*`, posebno za
+  desktop (mreža 4 × 4) i telefon (mreža 2 × 9).
 - Fotografije: zameni fajl u `assets/img/` istim imenom (hero: `hero-wide.webp` za desktop,
   `hero-mobile.webp` za telefon; About: `about-wide.webp` / `about.webp`).
 
