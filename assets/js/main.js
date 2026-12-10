@@ -73,6 +73,43 @@
     restart();
   }
 
+  // ---- email links: the mail app opens if the visitor has one; the address is also
+  // copied and a notice shown, because on many computers mailto: does nothing.
+  var toast = document.querySelector('.toast');
+  var toastTimer = null;
+  function notify(msg) {
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.hidden = false;
+    void toast.offsetWidth;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toast.classList.remove('show');
+      setTimeout(function () { toast.hidden = true; }, 300);
+    }, 5000);
+  }
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      ok ? resolve() : reject();
+    });
+  }
+  document.querySelectorAll('[data-copy-email]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var email = a.getAttribute('data-copy-email');
+      copyText(email).then(
+        function () { notify('Email address copied: ' + email); },
+        function () { notify('Write to us at ' + email); }
+      );
+    });
+  });
+
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 })();
