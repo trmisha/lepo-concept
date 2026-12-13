@@ -9,7 +9,7 @@
   var menuOpen = false;
 
   function syncHeader() {
-    header.classList.toggle('solid', window.scrollY > 40 || menuOpen);
+    header.classList.toggle('solid', header.hasAttribute('data-solid') || window.scrollY > 40 || menuOpen);
   }
   function setMenu(open) {
     menuOpen = open;
@@ -109,6 +109,51 @@
       );
     });
   });
+
+  // ---- full gallery: lightbox
+  var box = document.querySelector('.lightbox');
+  var links = Array.prototype.slice.call(document.querySelectorAll('[data-lightbox]'));
+  if (box && links.length && box.showModal) {
+    var big = box.querySelector('img');
+    var count = box.querySelector('.lightbox-count');
+    var index = 0;
+    var opener = null;
+    var showPhoto = function (i) {
+      index = (i + links.length) % links.length;
+      var a = links[index];
+      big.src = a.getAttribute('href');
+      big.width = +a.getAttribute('data-w');
+      big.height = +a.getAttribute('data-h');
+      big.alt = a.querySelector('img').alt;
+      count.textContent = (index + 1) + ' / ' + links.length;
+      new Image().src = links[(index + 1) % links.length].getAttribute('href');
+    };
+    links.forEach(function (a, i) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        opener = a;
+        showPhoto(i);
+        box.showModal();
+      });
+    });
+    box.querySelector('.lightbox-prev').addEventListener('click', function () { showPhoto(index - 1); });
+    box.querySelector('.lightbox-next').addEventListener('click', function () { showPhoto(index + 1); });
+    box.querySelector('.lightbox-close').addEventListener('click', function () { box.close(); });
+    box.addEventListener('click', function (e) { if (e.target === box) box.close(); });
+    box.addEventListener('close', function () { if (opener) opener.focus(); });
+    box.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') showPhoto(index - 1);
+      if (e.key === 'ArrowRight') showPhoto(index + 1);
+    });
+    var touchX = null;
+    box.addEventListener('touchstart', function (e) { touchX = e.touches[0].clientX; }, { passive: true });
+    box.addEventListener('touchend', function (e) {
+      if (touchX === null) return;
+      var dx = e.changedTouches[0].clientX - touchX;
+      if (Math.abs(dx) > 50) showPhoto(index + (dx < 0 ? 1 : -1));
+      touchX = null;
+    });
+  }
 
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
