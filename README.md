@@ -22,7 +22,8 @@ assets/fonts/         woff2 fajlovi (latinica, latin-ext, ćirilica)
 ## Objavljivanje
 
 Bilo koji statični hosting. Za GitHub Pages: Settings → Pages → Deploy from a branch → `main`, `/ (root)`.
-Za sopstveni domen dodaj fajl `CNAME` sa imenom domena.
+Domen je `lepoeventstudio.com` (fajl `CNAME`). Ako se domen promeni, promeni i `CNAME`
+i apsolutne adrese u `<head>` od `index.html` (canonical, og:url, og:image).
 
 ## Lokalno
 
