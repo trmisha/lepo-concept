@@ -147,6 +147,16 @@ em { font-style: italic; }
 }
 .nav-cta:hover { background: var(--rose); color: #fff; }
 
+/* language switch: SR | EN */
+.lang { display: flex; align-items: center; font: 500 13px/1 var(--label); letter-spacing: 0.14em; color: #fff; }
+.lang > * { padding: 4px 0; }
+.lang > * + * { margin-left: 10px; padding-left: 10px; border-left: 1px solid currentColor; }
+.lang a { color: inherit; opacity: 0.55; transition: opacity .2s; }
+.lang a:hover { opacity: 1; }
+.lang [aria-current] { font-weight: 600; }
+.site-header.solid .lang { color: var(--wine); }
+.mobile-nav .lang { color: var(--wine); font-size: 14px; }
+
 .menu-btn {
   display: none;
   padding: 10px 0; border: 0; background: none; cursor: pointer;

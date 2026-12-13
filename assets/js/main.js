@@ -2,6 +2,12 @@
 (function () {
   'use strict';
 
+  // ---- interface text in the page language (Serbian is the main language, /en/ is English)
+  var sr = /^sr/i.test(document.documentElement.lang);
+  var t = sr
+    ? { menu: 'Meni', close: 'Zatvori', quote: 'Prikaži utisak ', copied: 'Email adresa je kopirana: ', write: 'Pišite nam na ' }
+    : { menu: 'Menu', close: 'Close', quote: 'Show testimonial ', copied: 'Email address copied: ', write: 'Write to us at ' };
+
   // ---- header: transparent over the hero, solid once scrolled or with the menu open
   var header = document.querySelector('.site-header');
   var menuBtn = header.querySelector('.menu-btn');
@@ -15,7 +21,7 @@
     menuOpen = open;
     header.classList.toggle('open', open);
     menuBtn.setAttribute('aria-expanded', String(open));
-    menuBtn.textContent = open ? 'Close' : 'Menu';
+    menuBtn.textContent = open ? t.close : t.menu;
     syncHeader();
   }
   menuBtn.addEventListener('click', function () { setMenu(!menuOpen); });
@@ -53,7 +59,7 @@
     var dots = quotes.map(function (_, i) {
       var b = document.createElement('button');
       b.type = 'button';
-      b.setAttribute('aria-label', 'Show testimonial ' + (i + 1));
+      b.setAttribute('aria-label', t.quote + (i + 1));
       b.addEventListener('click', function () { show(i); restart(); });
       dotsEl.appendChild(b);
       return b;
@@ -116,8 +122,8 @@
     a.addEventListener('click', function () {
       var email = a.getAttribute('data-copy-email');
       copyText(email).then(
-        function () { notify('Email address copied: ' + email); },
-        function () { notify('Write to us at ' + email); }
+        function () { notify(t.copied + email); },
+        function () { notify(t.write + email); }
       );
     });
   });

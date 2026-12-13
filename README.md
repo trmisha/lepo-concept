@@ -12,8 +12,18 @@ assets/img/           logo (svetli i tamni), fotografije (webp), Instagram ikoni
 assets/img/gallery/   11 fotografija galerije (Galerija A – mozaik)
 assets/img/full/      fotografije za stranicu „View full gallery“: NN.webp (velika) + NN-sm.webp (sličica)
 gallery/index.html    stranica pune galerije (mreža + lightbox)
+en/index.html         engleska verzija početne strane
+en/gallery/index.html engleska verzija pune galerije
 assets/fonts/         woff2 fajlovi (latinica, latin-ext, ćirilica)
 ```
+
+## Jezici
+
+Srpski (latinica) je glavni jezik: `index.html` i `gallery/index.html`.
+Engleska verzija je u `en/` i ima isti raspored. Prekidač SR | EN (`.lang`) je u meniju i vodi na istu stranicu na drugom jeziku.
+Svaku izmenu sadržaja, menija ili footer-a uradite u obe verzije. Ako dodajete fotografiju u punu galeriju,
+dodajte isti `<li>` i u `en/gallery/index.html`, s tim što putanje tamo počinju sa `../../assets/`.
+Tekstovi koje piše JavaScript (Meni/Zatvori, poruka o kopiranom email-u) su na vrhu `assets/js/main.js`.
 
 ## Izmene sadržaja
 
@@ -31,7 +41,7 @@ assets/fonts/         woff2 fajlovi (latinica, latin-ext, ćirilica)
 
 ## Keš (važno posle izmene CSS-a ili JS-a)
 
-Linkovi ka `style.css`, `fonts.css` i `main.js` u `index.html` imaju `?v=…` na kraju. Posle
+Linkovi ka `style.css`, `fonts.css` i `main.js` u sve četiri HTML stranice (`index.html`, `gallery/`, `en/`, `en/gallery/`) imaju `?v=…` na kraju. Posle
 izmene nekog od tih fajlova promeni tu vrednost (bilo šta novo), inače posetioci mogu i dalje
 videti staru verziju iz keša.
 
