@@ -23,6 +23,12 @@ assets/fonts/         woff2 fajlovi (latinica, latin-ext, ćirilica)
 - Fotografije: zameni fajl u `assets/img/` istim imenom (hero: `hero-wide.webp` za desktop,
   `hero-mobile.webp` za telefon; About: `about-wide.webp` / `about.webp`).
 
+## Keš (važno posle izmene CSS-a ili JS-a)
+
+Linkovi ka `style.css`, `fonts.css` i `main.js` u `index.html` imaju `?v=…` na kraju. Posle
+izmene nekog od tih fajlova promeni tu vrednost (bilo šta novo), inače posetioci mogu i dalje
+videti staru verziju iz keša.
+
 ## Objavljivanje
 
 Bilo koji statični hosting. Za GitHub Pages: Settings → Pages → Deploy from a branch → `main`, `/ (root)`.
