@@ -286,8 +286,9 @@ em { font-style: italic; }
   align-items: center;
   gap: clamp(40px, 7vw, 112px);
 }
-.about-photo { position: relative; max-width: 520px; width: 100%; justify-self: center; isolation: isolate; }
-.about-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 999px 999px 20px 20px; }
+.about-photo { position: relative; max-width: 420px; width: 100%; justify-self: center; isolation: isolate; }
+.about-photo img { width: 100%; height: auto; aspect-ratio: 5 / 6; object-fit: cover; border-radius: 999px 999px 20px 20px; }
+@media (max-width: 699px) { .about-photo { max-width: 300px; } }
 .about-photo::after {
   content: ""; position: absolute; left: -18px; bottom: -18px; z-index: -1;
   width: 120px; height: 120px; border-radius: 50%;
