@@ -73,7 +73,7 @@
     }
     function restart() {
       clearInterval(timer);
-      if (!reduceMotion) timer = setInterval(function () { show(current + 1); }, 7000);
+      if (!reduceMotion) timer = setInterval(function () { show(current + 1); }, 14000);
     }
 
     nav.querySelectorAll('[data-step]').forEach(function (b) {
@@ -86,7 +86,21 @@
     stories.addEventListener('focusin', function () { clearInterval(timer); });
     stories.addEventListener('focusout', function (e) { if (!stories.contains(e.relatedTarget)) restart(); });
 
+    // keep the section the height of the longest testimonial, so the page does not jump
+    var figure = quoteEl.parentNode;
+    function fitHeight() {
+      figure.style.minHeight = '';
+      var max = 0;
+      quotes.forEach(function (_, i) { show(i); max = Math.max(max, figure.offsetHeight); });
+      figure.style.minHeight = max + 'px';
+      show(current);
+    }
+    var resizeTimer;
+    window.addEventListener('resize', function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(fitHeight, 150); });
+    if (document.fonts) document.fonts.ready.then(fitHeight);
+
     nav.hidden = false;
+    fitHeight();
     show(0);
     restart();
   }

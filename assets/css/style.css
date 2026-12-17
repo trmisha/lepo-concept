@@ -406,12 +406,13 @@ em { font-style: italic; }
 }
 .stories .eyebrow { color: var(--wine); }
 .quote-mark { font-family: var(--serif); font-size: 120px; line-height: .5; height: 48px; color: var(--rose); }
-.stories figure { display: flex; flex-direction: column; align-items: center; gap: 28px; min-height: clamp(180px, 16vw, 210px); }
+.stories figure { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; }
 .stories blockquote {
+  max-width: 860px;
   font-family: var(--serif);
   font-weight: 500;
-  font-size: clamp(26px, 3.3vw, 44px);
-  line-height: 1.25;
+  font-size: clamp(21px, 2.2vw, 29px);
+  line-height: 1.4;
   color: var(--wine);
   text-wrap: balance;
 }
